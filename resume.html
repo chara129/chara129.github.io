@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charana P L resume</title>
+<meta name="claude:search" content="A one-page engineering resume for an agentic AI and LLM engineer, set as a clean A4 sheet with a teal name band. Lists summary, experience, a featured research project with benchmark numbers, other projects, education, skills and awards. Also called a CV or curriculum vitae.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box;min-width:0}
+html{background:#e9eef2}
+body{margin:0;font:8.9pt/1.33 'Inter',Arial,sans-serif;color:#141a22}
+.sheet{width:210mm;min-height:297mm;margin:16px auto;background:#fff;padding:9mm 11mm 7mm;box-shadow:0 10px 40px rgba(0,0,0,.15)}
+@media screen and (max-width:820px){header{flex-wrap:wrap}.ct{text-align:left}.sheet{width:auto;min-height:0;margin:0;padding:20px 16px;box-shadow:none}body{font-size:14px}}
+@media print{html{background:#fff}.sheet{margin:0;box-shadow:none;min-height:0;height:296mm;overflow:hidden}}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-bottom:2.5px solid #0e7c86;padding-bottom:6px}
+h1{font:700 22pt/1 'Space Grotesk',Arial,sans-serif;margin:0;color:#0b1f2a;letter-spacing:-.01em}
+.tl{font-weight:600;color:#0e7c86;margin-top:4px;font-size:10pt}
+.ct{text-align:right;font-size:8.8pt;color:#334;flex:none}
+.ct a{color:#0b5d66;text-decoration:none}
+h2{font:700 10.2pt 'Space Grotesk',Arial,sans-serif;color:#0e7c86;margin:7px 0 3px;padding-bottom:2px;border-bottom:1px solid #cfe3e5}
+p{margin:0 0 3px}
+.row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.row b{color:#0b1f2a}
+.d{color:#556;font-size:8.8pt;white-space:nowrap}
+.org{color:#0b5d66;font-weight:600}
+ul{margin:2px 0 5px;padding-left:15px}
+li{margin-bottom:1.5px}
+.k{font-weight:600;color:#0b1f2a}
+.sk div{margin-bottom:2px}
+.sk b{color:#0b1f2a}
+.it{color:#445;font-style:italic;font-size:8.8pt}
+</style>
+</head>
+<body>
+<div class="sheet">
+<header>
+  <div><h1>Charana P L</h1><div class="tl">Agentic AI &amp; LLM Engineer · LLM Evaluation · AI for Chip Design (RTL/EDA)</div></div>
+  <div class="ct">Bengaluru, India<!--PHONE--><br><a href="mailto:charanacharan94436@gmail.com">charanacharan94436@gmail.com</a><br><a href="https://www.linkedin.com/in/charanapl">linkedin.com/in/charanapl</a> · <a href="https://github.com/chara129">github.com/chara129</a> · <a href="https://chara129.github.io">chara129.github.io</a></div>
+</header>
+
+<h2>Summary</h2>
+<p>Final-year MTech (Data Science) student with an ECE background who builds and rigorously evaluates LLM agents. Built <b>SIGR-RTL</b>, an agentic framework that turns plain-English specs into verified Verilog: <b>95.4% pass@1 on VerilogEval v2</b>, significant over zero-shot (p &lt; 0.001). Fine-tuned small language models for micro-finance (<b>65% → 84% accuracy</b>) and designed multi-agent systems for MSMEs in industry.</p>
+
+<h2>Experience</h2>
+<div class="row"><span><b>AI/ML Intern</b> · <span class="org">New Street Technologies</span>, Bengaluru</span><span class="d">Jul 2026 – Sep 2026</span></div>
+<ul>
+<li>Fine-tuned a <span class="k">Gemma 2B</span> small language model with <span class="k">4-bit QLoRA</span> on micro-finance data, raising task accuracy from <span class="k">65% to 84%</span>, using the <span class="k">Claude API as an LLM judge</span> for evaluation.</li>
+<li>Built <span class="k">multi-agent LLM systems for MSME</span> workflows, and designed the <span class="k">database schema for MSME order management</span> (orders, inventory, customers, payments).</li>
+</ul>
+<div class="row"><span><b>Data Processing Engineer</b> · <span class="org">Inkers Technology</span>, Bengaluru</span><span class="d">Jan 2025 – Apr 2025</span></div>
+<ul>
+<li>Built ROS2 pipelines for LiDAR point-cloud and camera data. Validated embedded sensor hardware with protocol analysers, CloudCompare and RViz.</li>
+<li>Wrote Python/Bash test automation on Linux as repeatable quality gates. Processed large datasets on AWS (S3, EC2).</li>
+</ul>
+<div class="row"><span><b>Design Engineer</b> · <span class="org">Larsen &amp; Toubro (L&amp;T)</span>, Chennai</span><span class="d">Jun 2024 – Jan 2025</span></div>
+<ul><li>Load analysis and performance tracking on power projects. Reports to IEC/IEEE standards, presented to clients.</li></ul>
+
+<h2>Featured research: SIGR-RTL (MTech thesis)</h2>
+<div class="row"><span class="it">LangGraph, RAG, Gemini, Ollama, Icarus Verilog, Yosys, Flask, Three.js · Guide: Dr. Deepa Gupta</span><span class="d">2025 – 2026</span></div>
+<ul>
+<li>LLM agents plan, write, compile, synthesize, self-test and repair Verilog <b>from the spec alone</b>. The reference testbench is used only for grading.</li>
+<li><b>95.4% pass@1</b> on 153 VerilogEval v2 problems vs 85.6% zero-shot (<b>+9.8 pts</b>, McNemar p &lt; 0.001). FSM tasks 51.5% → 90.9%. 100% syntax correctness. 95.9% accept precision.</li>
+<li>Replicated on 4 LLMs using free T4 GPUs: +14.4 pts on Codestral, and pass@1 doubled on Qwen2.5-Coder 7B (19.9% → 39.7%).</li>
+<li>SIGR-RTL Studio web app: waveform viewer, 3D chip-layout view, mutation testing (14/14 bugs caught), iCE40 timing at 74.6 MHz. Manuscript prepared for <i>IEEE Access</i> with an industry co-author from Real Intent Inc.</li>
+</ul>
+
+<h2>Projects</h2>
+<ul>
+<li><span class="k">Auto-scaling ML platform with GenAI diagnostics</span>: FastAPI, Docker, Kubernetes HPA (2–10 replicas), Terraform, Helm, GitHub Actions, Prometheus/Grafana. 87.4% accuracy, 90.5% recall.</li>
+<li><span class="k">Real-time log anomaly detection</span>: PySpark + self-attention network on 11.2M HDFS log lines. 88.9% accuracy, 90.1% precision.</li>
+<li><span class="k">Multi-agent Python code reviewer</span>: 10 specialised LLM agents behind FastAPI, with an AST safety validator and a sandbox. Chrome extension.</li>
+<li><span class="k">VeriSearch</span>: hybrid RAG search over Verilog designs (FAISS, reranking, testbench generation). <span class="k">Supply-chain analytics</span>: XGBoost, 99% on 140K+ records, with a Gemini chat layer.</li>
+</ul>
+
+<h2>Education</h2>
+<div class="row"><span><b>MTech, Data Science</b> · Amrita Vishwa Vidyapeetham, Bengaluru · GPA 7.89</span><span class="d">2025 – present</span></div>
+<div class="row"><span><b>B.E., Electronics &amp; Communication</b> · NMIT, Bengaluru · GPA 8.02</span><span class="d">2020 – 2024</span></div>
+
+<h2>Skills</h2>
+<div class="sk">
+<div><b>LLMs &amp; agents:</b> LangGraph, LangChain, RAG, multi-agent systems, tool use, QLoRA/LoRA, Unsloth, quantisation, LLM-as-judge, Claude/Gemini/Groq APIs, Ollama, Hugging Face</div>
+<div><b>Evaluation:</b> benchmark design, pass@k, ablations, significance testing, verifier reliability, contamination control</div>
+<div><b>ML &amp; data:</b> Python, PyTorch, scikit-learn, XGBoost, PySpark, SQL, database design, FAISS, Pandas</div>
+<div><b>Engineering:</b> FastAPI, Flask, Docker, Kubernetes, Terraform, GitHub Actions, AWS, Linux, Git · <b>Hardware:</b> Verilog/SystemVerilog, Icarus, Yosys, FPGA, ROS2</div>
+</div>
+
+<h2>Publications &amp; awards</h2>
+<p><b>Car Black Box System for Accident Analysis using IoT</b>, IEEE ICDCOT 2024, Bengaluru, pp. 1–7, doi:10.1109/ICDCOT61034.2024.10515574 (KSTC-funded) · Best Project Award · Best Model Approach</p>
+</div>
+</body>
+</html>
