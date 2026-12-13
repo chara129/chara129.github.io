@@ -51,14 +51,13 @@ header.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:cen
 .dl svg{width:16px;height:16px}
 footer.ctl{position:fixed;left:max(3vw,16px);right:max(3vw,16px);bottom:16px;z-index:20;display:flex;align-items:center;gap:12px;pointer-events:none}
 footer.ctl>*{pointer-events:auto}
-.where{font:500 13px var(--m);color:var(--mute);margin-right:auto}
+.where{font:500 13px var(--m);color:var(--mute);margin-right:auto;padding:8px 12px;border-radius:10px;background:rgba(6,14,24,.6);backdrop-filter:blur(8px)}
 .where b{color:var(--ink);font-weight:500}
 .arw{width:44px;height:44px;flex:none;border-radius:12px;border:1px solid var(--line);background:rgba(6,14,24,.7);color:var(--ink);cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(8px)}
 .arw:hover{border-color:var(--aq)}
 .arw svg{width:20px;height:20px}
-.dots{display:flex;gap:6px}
-.dots i{width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.2);transition:width .3s,background .3s}
-.dots i.on{width:26px}
+.reset{min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:rgba(6,14,24,.7);color:var(--ink);font:500 14px var(--f);cursor:pointer;backdrop-filter:blur(8px)}.reset:hover{border-color:var(--aq)}.reset svg{width:17px;height:17px}
+#gl{touch-action:none;cursor:grab}#gl.drag{cursor:grabbing}
 
 /* pages */
 .page{position:fixed;z-index:10;top:80px;bottom:76px;left:max(3vw,16px);width:min(620px,48vw);display:flex;flex-direction:column;visibility:hidden;pointer-events:none}
@@ -209,7 +208,6 @@ footer.ctl>*{pointer-events:auto}
  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
  footer.ctl{left:10px;right:10px;bottom:12px}
  .where{font-size:12px}
- .dots{display:none}
  .lab{font-size:12px;padding:4px 8px}.lab small{display:none}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -360,10 +358,8 @@ footer.ctl>*{pointer-events:auto}
 </section>
 
 <footer class="ctl">
-  <div class="where" id="where"><b>Home</b></div>
-  <div class="dots" id="dots"></div>
-  <button class="arw" id="prev" aria-label="Previous section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 6-6 6 6 6"/></svg></button>
-  <button class="arw" id="next" aria-label="Next section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 6 6 6-6 6"/></svg></button>
+  <div class="where" id="where"><b>Home</b> · drag to rotate · scroll to zoom · click a block</div>
+  <button class="reset" id="reset" aria-label="Reset chip view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Reset view</button>
 </footer>
 <div class="toast" id="toast" role="status"></div>
 
@@ -372,26 +368,21 @@ footer.ctl>*{pointer-events:auto}
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PAGES=[['home','Home','Overview','#2de2e6'],['research','Research','CORE','#2de2e6'],['projects','Projects','ALU','#ffc65c'],['experience','Experience','MEM','#ff6b57'],['skills','Skills','CACHE','#5dffb0'],['resume','Resume','ROM','#8fa8ff'],['contact','Contact','I/O','#ff8fb1']];
 window.PF={PAGES,reduce,cur:'home',listeners:[]};
-const tabs=document.getElementById('tabs'),dots=document.getElementById('dots'),where=document.getElementById('where');
+const tabs=document.getElementById('tabs'),where=document.getElementById('where');
 tabs.innerHTML=PAGES.slice(1).map(p=>`<button data-go="${p[0]}" style="--c:${p[3]}">${p[1]}</button>`).join('');
-dots.innerHTML=PAGES.map(()=>'<i></i>').join('');
 function go(id,push=true){
  if(!PAGES.some(p=>p[0]===id))id='home';
  const i=PAGES.findIndex(p=>p[0]===id);PF.cur=id;document.body.dataset.p=id;
  document.querySelectorAll('.page').forEach(s=>{const on=s.id===id;s.classList.toggle('on',on);s.setAttribute('aria-hidden',String(!on));});
  tabs.querySelectorAll('button').forEach(b=>{if(b.dataset.go===id)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
- [...dots.children].forEach((d,k)=>{d.classList.toggle('on',k===i);d.style.background=k===i?PAGES[i][3]:'';});
- where.innerHTML=i?`<b>${PAGES[i][1]}</b> · ${PAGES[i][2]} block · ← → keys`:`<b>Home</b> · click a block or use ← →`;
+ where.innerHTML=i?`<b>${PAGES[i][1]}</b> · ${PAGES[i][2]} block · drag the chip to rotate it`:`<b>Home</b> · drag to rotate · scroll to zoom · click a block`;
  if(push){const h=id==='home'?'':'#'+id;if(location.hash!==h)history.replaceState(null,'',h||location.pathname);}
  PF.listeners.forEach(f=>f(id,i));
  const card=document.querySelector('#'+id+' .card');if(card)card.scrollTop=0;
 }
 PF.go=go;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go);});
-const step=d=>{const i=PAGES.findIndex(p=>p[0]===PF.cur);go(PAGES[(i+d+PAGES.length)%PAGES.length][0]);};
-document.getElementById('prev').onclick=()=>step(-1);document.getElementById('next').onclick=()=>step(1);
-addEventListener('keydown',e=>{if(e.target.closest('input,textarea,.car,#sphere'))return;
- if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1);else if(e.key==='Escape')go('home');});
+addEventListener('keydown',e=>{if(e.key==='Escape')go('home');});
 addEventListener('hashchange',()=>go(location.hash.slice(1)||'home',false));
 
 const R=['LLM agents that design hardware','small language models that punch above their size','multi-agent systems for real businesses','evaluations that prove the gains','ML platforms that scale themselves'];
@@ -537,9 +528,20 @@ addEventListener('resize',size);
 PF.listeners.push(id=>{fly(id);Object.entries(blocks).forEach(([k,b])=>b.active=k===id);if(PF.reduce)requestAnimationFrame(frame);});
 
 const ray=new T.Raycaster(),mp=new T.Vector2();let hover=null,mx=0,my=0;
-cv.addEventListener('pointermove',e=>{mp.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;
- ray.setFromCamera(mp,cam);const h=ray.intersectObjects(hits)[0];hover=h?h.object.userData.id:null;cv.style.cursor=hover?'pointer':'';});
-cv.addEventListener('click',()=>{if(hover)PF.go(hover);else if(PF.cur!=='home')PF.go('home');});
+let yaw=0,pitch=0,vyaw=0,vpitch=0,zoom=1,drag=null,moved=0,idle=0;
+const pick=(x,y)=>{mp.set(x/innerWidth*2-1,-(y/innerHeight)*2+1);ray.setFromCamera(mp,cam);const h=ray.intersectObjects(hits)[0];return h?h.object.userData.id:null;};
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,id:e.pointerId};moved=0;cv.setPointerCapture(e.pointerId);cv.classList.add('drag');});
+cv.addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;
+ if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;moved+=Math.abs(dx)+Math.abs(dy);drag.x=e.clientX;drag.y=e.clientY;
+  vyaw=dx*.006;vpitch=dy*.004;yaw+=vyaw;pitch=Math.max(-.5,Math.min(.75,pitch+vpitch));idle=0;hover=null;return;}
+ hover=pick(e.clientX,e.clientY);cv.style.cursor=hover?'pointer':'';});
+const up=e=>{if(!drag)return;cv.classList.remove('drag');const wasClick=moved<6;drag=null;
+ if(wasClick){const id=pick(e.clientX,e.clientY);if(id)PF.go(id);else if(PF.cur!=='home')PF.go('home');}};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',()=>{drag=null;cv.classList.remove('drag');});
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.55,Math.min(1.6,zoom*(1+Math.sign(e.deltaY)*.08)));idle=0;},{passive:false});
+document.getElementById('reset').addEventListener('click',()=>{vyaw=vpitch=0;resetting=true;});
+let resetting=false;
+PF.listeners.push(()=>{resetting=true;});
 Object.values(blocks).forEach(b=>{b.el.addEventListener('pointerenter',()=>hover=b.m.userData.id);b.el.addEventListener('pointerleave',()=>hover=null);});
 
 const ease=t=>t<.5?4*t*t*t:1-((-2*t+2)**3)/2;
@@ -547,9 +549,13 @@ const clock=new T.Clock(),v3=new T.Vector3();
 function frame(){
  const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
  if(tw<1){tw=Math.min(1,tw+dt/1.25);const k=ease(tw);camPos.lerpVectors(sPos,tPos,k);camLook.lerpVectors(sLook,tLook,k);}
- const par=PF.cur==='home'&&!PF.reduce?1:.25;
- cam.position.set(camPos.x+mx*.9*par,camPos.y-my*.5*par,camPos.z);cam.lookAt(camLook);
- world.rotation.y=PF.reduce?0:Math.sin(t*.12)*.035;world.updateMatrixWorld();
+ if(!drag){yaw+=vyaw;pitch=Math.max(-.5,Math.min(.75,pitch+vpitch));vyaw*=.92;vpitch*=.85;idle+=dt;}
+ if(resetting){yaw+=(0-yaw)*.08;pitch+=(0-pitch)*.08;zoom+=(1-zoom)*.08;if(Math.abs(yaw)+Math.abs(pitch)+Math.abs(zoom-1)<.002){yaw=pitch=0;zoom=1;resetting=false;}}
+ else if(!drag&&PF.cur==='home'&&idle>6&&!PF.reduce)yaw+=dt*.08;
+ const par=PF.cur==='home'&&!PF.reduce&&!drag?.6:0;
+ const zp=v3.copy(camPos).sub(camLook).multiplyScalar(PF.cur==='home'?zoom:1).add(camLook);
+ cam.position.set(zp.x+mx*par,zp.y-my*.4*par,zp.z);cam.lookAt(camLook);
+ world.rotation.set(pitch,yaw,0);world.updateMatrixWorld();
  Object.entries(blocks).forEach(([id,b])=>{const want=(b.active?1:0)+(hover===id&&PF.cur==='home'?.8:0);
   b.glow+=(want-b.glow)*.08;b.mat.emissiveIntensity=.08+b.glow*.35;b.edge.material.opacity=.5+b.glow*.5;b.cm.opacity=.55+b.glow*.45;b.light.intensity=b.glow*2.2;
   b.lift+=((b.active?.25:hover===id?.12:0)-b.lift)*.1;b.g.position.y=.06+b.lift;
